@@ -1,0 +1,32 @@
+type Legend {
+    id: ID!
+    title: String
+    description: String
+    placeName: String
+}
+
+input LegendRequest {
+    title: String
+    description: String
+    placeId: Int
+}
+
+type LegendResponse {
+    id: ID!
+    title: String
+    description: String
+    placeName: String
+}
+
+type Query {
+    getAllLegends: [LegendResponse]
+    getLegendById(id: Int!): LegendResponse
+    findByPlaceName(name: String!): [LegendResponse]
+    findByMunicipalityStateName(name: String!): [LegendResponse]
+    findByStateName(name: String!): [LegendResponse]
+}
+
+type Mutation {
+    createLegend(placeId: Int!, request: LegendRequest!): LegendResponse
+    updateLegend(id: Int!, request: LegendRequest!): LegendResponse
+}
