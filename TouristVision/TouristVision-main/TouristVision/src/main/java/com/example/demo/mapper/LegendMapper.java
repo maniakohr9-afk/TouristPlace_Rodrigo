@@ -5,22 +5,20 @@ import org.springframework.stereotype.Component;
 
 import com.example.demo.dto.LegendRequest;
 import com.example.demo.dto.LegendResponse;
-import com.example.demo.model.Legend; // <-- ¡NUEVA IMPORTACIÓN!
+import com.example.demo.model.Legend;
 
-@Component // <-- ¡Añade esta anotación!
+@Component
 public final class LegendMapper {
 
-    // Elimina 'static' de todos los métodos
-    public LegendResponse toResponse(Legend entity) {
-        if (entity == null) return null;
-        return LegendResponse.builder()
-                .idLegend(entity.getId())
-                
-                .title(entity.getTitle())
-                .story(entity.getStory())
-                .origin(entity.getOrigin())
-                .build();
-    }
+    public LegendResponse toResponse(Legend legend) {
+    return LegendResponse.builder()
+        .idLegend(legend.getId())
+        .idPlace(legend.getPlace() != null ? legend.getPlace().getId() : null)
+        .title(legend.getTitle())
+        .story(legend.getStory())
+        .origin(legend.getOrigin())
+        .build();
+}
 
     public Legend toEntity(LegendRequest dto) {
         if (dto == null) return null;

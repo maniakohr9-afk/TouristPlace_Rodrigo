@@ -58,20 +58,16 @@ public class LegendServiceImpl implements LegendService {
     @Override
     @Transactional
     public LegendResponse create(Integer idPlace, LegendRequest legendRequest) {
-        // 1. Verificar si el TouristPlace existe. Se usa NoSuchElementException para manejo en RestExceptionHandler.
-        TouristPlace place = touristPlaceRepository.findById(idPlace)
-                .orElseThrow(() -> new NoSuchElementException("TouristPlace not found with id: " + idPlace));
 
-        // 2. Mapear DTO a Entity
-        Legend legend = legendMapper.toEntity(legendRequest);
-        
-        // 3. Establecer la relación
-        legend.setPlace(place);
+    TouristPlace place = touristPlaceRepository.findById(idPlace)
+            .orElseThrow(() -> new NoSuchElementException("TouristPlace not found"));
 
-        // 4. Guardar y mapear a Response
-        Legend savedLegend = legendRepository.save(legend);
-        return legendMapper.toResponse(savedLegend);
-    }
+    Legend legend = legendMapper.toEntity(legendRequest);
+    legend.setPlace(place);
+
+    Legend saved = legendRepository.save(legend);
+    return legendMapper.toResponse(saved);
+}
 
     // Se cambia el tipo de ID a Integer.
     @Override
@@ -112,5 +108,6 @@ public Page<LegendResponse> findByMunicipalityStateName(String municipalityName,
     Page<Legend> legendsPage = legendRepository.findByPlaceMunicipalityName(municipalityName, pageable);
     return legendsPage.map(legendMapper::toResponse);
 }
+
 
 }

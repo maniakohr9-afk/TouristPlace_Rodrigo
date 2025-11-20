@@ -46,3 +46,4 @@ public class Legend {
     @JsonProperty("origin")
     private String origin;
 }
+

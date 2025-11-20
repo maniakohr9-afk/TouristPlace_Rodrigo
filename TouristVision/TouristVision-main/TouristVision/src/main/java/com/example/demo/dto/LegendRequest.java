@@ -1,8 +1,6 @@
 package com.example.demo.dto;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -19,7 +17,5 @@ public class LegendRequest {
     @Size(max = 150)
     private String origin;
 
-        @NotNull
-    @Valid
-    private TouristPlaceRequest place;
 }
+

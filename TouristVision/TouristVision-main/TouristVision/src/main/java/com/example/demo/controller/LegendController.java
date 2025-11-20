@@ -19,15 +19,18 @@ import com.example.demo.dto.LegendRequest;
 import com.example.demo.dto.LegendResponse;
 import com.example.demo.service.LegendService;
 
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/legends")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class LegendController {
 
     private final LegendService legendService;
+
+
 
     // --- CRUD Básico ---
     @PostMapping("/place/{placeId}")
@@ -43,37 +46,38 @@ public class LegendController {
         return ResponseEntity.ok(legendService.getById(id));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<LegendResponse> update(
             @PathVariable Integer id,
             @Valid @RequestBody LegendRequest request) {
         return ResponseEntity.ok(legendService.update(id, request));
     }
-
-    @GetMapping
+    
+       @GetMapping("/legends")
     public ResponseEntity<List<LegendResponse>> getAll() {
         return ResponseEntity.ok(legendService.getAllLegends());
     }
 
-    // --- Consultas Personalizadas ---
-    @GetMapping("/search/place")
-    public ResponseEntity<Page<LegendResponse>> findByPlaceName(
-            @RequestParam(name = "name") String placeName,
-            Pageable pageable) {
-        return ResponseEntity.ok(legendService.findByPlaceName(placeName, pageable));
-    }
+// --- Consultas Personalizadas ---
 
-    @GetMapping("/search/municipality")
-    public ResponseEntity<Page<LegendResponse>> findByMunicipalityStateName(
-            @RequestParam(name = "name") String municipalityName,
-            Pageable pageable) {
-        return ResponseEntity.ok(legendService.findByMunicipalityStateName(municipalityName, pageable));
-    }
+@GetMapping("/search/place")
+public ResponseEntity<Page<LegendResponse>> findByPlaceName(
+        @RequestParam(name = "name") String placeName,
+        @Parameter(hidden = true) Pageable pageable) {
+    return ResponseEntity.ok(legendService.findByPlaceName(placeName, pageable));
+}
 
-    @GetMapping("/search/state")
-    public ResponseEntity<Page<LegendResponse>> findByStateName(
-            @RequestParam(name = "name") String stateName,
-            Pageable pageable) {
-        return ResponseEntity.ok(legendService.findByStateName(stateName, pageable));
-    }
+@GetMapping("/search/municipality")
+public ResponseEntity<Page<LegendResponse>> findByMunicipalityStateName(
+        @RequestParam(name = "name") String municipalityName,
+        @Parameter(hidden = true) Pageable pageable) {
+    return ResponseEntity.ok(legendService.findByMunicipalityStateName(municipalityName, pageable));
+}
+
+@GetMapping("/search/state")
+public ResponseEntity<Page<LegendResponse>> findByStateName(
+        @RequestParam(name = "name") String stateName,
+        @Parameter(hidden = true) Pageable pageable) {
+    return ResponseEntity.ok(legendService.findByStateName(stateName, pageable));
+}
 }

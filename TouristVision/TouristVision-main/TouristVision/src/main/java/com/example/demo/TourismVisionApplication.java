@@ -10,3 +10,6 @@ public class TourismVisionApplication {
 		SpringApplication.run(TourismVisionApplication.class, args);
 	}
 }
+
+//mvn spring-boot:run
+//  TouristVision\TouristVision-main\TouristVision
